@@ -20,6 +20,10 @@ self.addEventListener('fetch', function(e){
       }
       return res;
     }).catch(function(){
+      if(req.mode === 'navigate'){
+        var rel = u.pathname.replace(/^\/+/, '');
+        return Response.redirect('https://gunglkill.github.io/timely-mirror/' + rel + u.search, 302);
+      }
       return caches.match(req, {ignoreSearch: true}).then(function(m){
         return m || caches.match('./index.html', {ignoreSearch: true});
       });
